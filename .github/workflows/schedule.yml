@@ -77,7 +77,7 @@ jobs:
           echo "NOTE: Building in MSYS2 against SDL2 always fails..."
           echo ""
           git clone --depth 1 https://github.com/mupen64plus/mupen64plus-core.git ../mupen64plus-core
-          export OPTFLAGS="-O2 -msse2"
+          export OPTFLAGS="-O2 -msse2" SDL_CFLAGS="$(sdl-config --cflags)" SDL_LDLIBS="$(sdl-config --libs)"
           ./../mupen64plus-core/.github/workflows/scripts/ci_build.sh ${{ matrix.arch }} ${{ matrix.cc }}
       - name: Backup dependencies, etc...
         run: |
